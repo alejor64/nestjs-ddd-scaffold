@@ -1,8 +1,8 @@
 {
-  "name": "medi-mant",
+  "name": "nestjs-ddd-scaffold",
   "version": "0.0.1",
-  "description": "Medi-Mant API",
-  "author": "medi-mant",
+  "description": "NestJS DDD Scaffold",
+  "author": "",
   "private": true,
   "license": "UNLICENSED",
   "engines": {

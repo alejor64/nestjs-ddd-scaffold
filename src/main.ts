@@ -26,8 +26,8 @@ async function bootstrap() {
 
   if (configService.get('nodeEnv') !== 'production') {
     const config = new DocumentBuilder()
-      .setTitle('Medi-Mant RESTFul API')
-      .setDescription('Medi-Mant API endpoints')
+      .setTitle('Application RESTFul API')
+      .setDescription('API endpoints')
       .setVersion('1.0')
       .build();
     const documentFactory = () => SwaggerModule.createDocument(app, config);
@@ -42,6 +42,6 @@ async function bootstrap() {
   });
 
   await app.listen(port);
-  logger.log(`✅ Medi-Mant server started on port: ${port}`);
+  logger.log(`✅ Application server started on port: ${port}`);
 }
 void bootstrap();

@@ -2,7 +2,7 @@ import { Config } from './configuration';
 
 const testConfig: () => Config = () => ({
   port: 3001,
-  databaseUrl: 'postgresql://test:test@127.0.0.1:5433/medi_mant_test',
+  databaseUrl: 'postgresql://test:test@127.0.0.1:5433/app_test',
   nodeEnv: 'test',
   swaggerDocsUrl: 'http://localhost:3001/doc-json',
   frontendUrl: 'http://localhost:3000',
