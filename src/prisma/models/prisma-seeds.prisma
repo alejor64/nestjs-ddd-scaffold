@@ -1,0 +1,6 @@
+model prismaSeeds {
+  name      String   @unique
+  createdAt DateTime @default(now())
+
+  @@map("_prisma_seeds")
+}

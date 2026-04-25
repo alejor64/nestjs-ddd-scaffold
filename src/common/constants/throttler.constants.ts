@@ -1,0 +1,15 @@
+export const THROTTLER_NAME = 'default' as const;
+
+export const THROTTLER_TTL = {
+  THIRTY_SECONDS: 30_000,
+  ONE_MINUTE: 60_000,
+  FIVE_MINUTES: 300_000,
+  FIFTEEN_MINUTES: 900_000,
+} as const;
+
+export const THROTTLE_PRESETS = {
+  STRICT: { [THROTTLER_NAME]: { limit: 2, ttl: THROTTLER_TTL.ONE_MINUTE } },
+  STANDARD: { [THROTTLER_NAME]: { limit: 10, ttl: THROTTLER_TTL.FIVE_MINUTES } },
+  RELAXED: { [THROTTLER_NAME]: { limit: 30, ttl: THROTTLER_TTL.ONE_MINUTE } },
+  BURST: { [THROTTLER_NAME]: { limit: 100, ttl: THROTTLER_TTL.ONE_MINUTE } },
+} as const;
