@@ -45,6 +45,18 @@ npm run test:cov                 # Run tests with coverage
 npm run test:e2e                 # Run E2E tests
 ```
 
+### Docker / Local Database
+
+The database runs in Docker. Start it before running migrations or the app.
+
+```bash
+docker-compose up -d             # Start the PostgreSQL container in the background
+docker-compose down              # Stop and remove the container
+docker-compose down -v           # Stop container and wipe the volume (destroys data)
+```
+
+Credentials are read from `.env` (`DB_USER`, `DB_PASSWORD`, `DB_NAME`, `DB_PORT`). Copy `.env.example` to `.env` before running these commands.
+
 ### Database Operations
 
 ```bash

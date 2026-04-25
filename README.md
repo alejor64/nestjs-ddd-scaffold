@@ -22,19 +22,33 @@ A production-ready NestJS scaffold following Domain-Driven Design (DDD) principl
 1. **Clone or use as a GitHub template**
 2. **Rename the project** — update `name` in `package.json` and the app strings in `src/main.ts`
 3. **Copy `.env.example` to `.env`** and fill in your values
-4. **Install dependencies**
-5. **Add your Prisma models** under `src/prisma/models/`
-6. **Generate the Prisma client**
-7. **Run your first migration**
+4. **Start the PostgreSQL container**
+5. **Install dependencies**
+6. **Add your Prisma models** under `src/prisma/models/`
+7. **Generate the Prisma client**
+8. **Run your first migration**
 
 ```bash
-cp .env.example .env          # fill in your values
+cp .env.example .env              # fill in your values
+docker-compose up -d              # start the PostgreSQL container
 npm install
 # add your models to src/prisma/models/
 npm run prisma:generate
 npm run prisma:migrate:dev
 npm run start:dev
 ```
+
+## Docker
+
+The project ships with a `docker-compose.yml` that starts a local PostgreSQL 16 container.
+
+```bash
+docker-compose up -d              # start the database in the background
+docker-compose down               # stop and remove the container
+docker-compose down -v            # stop and remove container + volume (wipes data)
+```
+
+The database credentials are read from your `.env` file (`DB_USER`, `DB_PASSWORD`, `DB_NAME`, `DB_PORT`). The `Dockerfile` is intended for production builds — it runs `prisma:migrate:deploy`, `prisma:generate`, and `build` in sequence.
 
 ## Environment Variables
 
@@ -44,7 +58,13 @@ Copy `.env.example` to `.env`:
 PORT=3000
 NODE_ENV=development
 
-DATABASE_URL=postgresql://user:password@localhost:5432/mydb
+# Docker Compose vars (used to build DATABASE_URL)
+DB_USER=postgres
+DB_PASSWORD=postgres
+DB_NAME=mydb
+DB_PORT=5432
+
+DATABASE_URL=postgresql://${DB_USER}:${DB_PASSWORD}@localhost:${DB_PORT}/${DB_NAME}
 
 SWAGGER_DOCS_URL=http://localhost:3000/doc-json
 FRONTEND_URL=http://localhost:3001
